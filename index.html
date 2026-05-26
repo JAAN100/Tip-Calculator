@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevWeekends - Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+
+        .result-area {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .tip-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tip-btn {
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #667eea;
+        }
+
+        .tip-btn:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .tip-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .custom-tip-input {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .custom-tip-input.show {
+            display: block;
+        }
+
+        input.error {
+            border-color: #dc3545 !important;
+            background-color: #fff5f5;
+        }
+
+        input.valid {
+            border-color: #28a745 !important;
+        }
+
+        .validation-message {
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .validation-message.error {
+            color: #dc3545;
+            display: block;
+        }
+
+        .validation-message.success {
+            color: #28a745;
+            display: block;
+        }
+
+        .reset-button-container {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        #resetBtn {
+            padding: 12px 30px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #resetBtn:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        @media (max-width: 480px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💱 Currency Converter</h1>
+        
+        <div class="input-row">
+            <div class="input-group">
+                <label for="currency">Select Currency</label>
+                <select id="currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CHF">CHF - Swiss Franc</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="MXN">MXN - Mexican Peso</option>
+                    <option value="BRL">BRL - Brazilian Real</option>
+                    <option value="Rs">Rs - Pakistan Rupees</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="amount">Enter Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount" step="0.01" min="0" />
+                <div class="validation-message" id="amountError"></div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>💰 Tip Percentage</label>
+            <div class="tip-buttons">
+                <button type="button" class="tip-btn" data-tip="10">10%</button>
+                <button type="button" class="tip-btn active" data-tip="15">15%</button>
+                <button type="button" class="tip-btn" data-tip="20">20%</button>
+                <button type="button" class="tip-btn" data-tip="custom">Custom</button>
+            </div>
+            <div class="custom-tip-input" id="customTipInput">
+                <label for="customTipValue" style="margin-top: 10px;">Enter Custom Tip %</label>
+                <input type="number" id="customTipValue" placeholder="Enter tip %" step="1" min="0" />
+                <div class="validation-message" id="customTipError"></div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="people">👥 Number of People</label>
+            <input type="number" id="people" placeholder="Enter number of people" step="1" min="1" value="1" />
+            <div class="validation-message" id="peopleError"></div>
+        </div>
+
+        <div class="reset-button-container">
+            <button type="button" id="resetBtn">🔄 Reset</button>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-total result-area" id="result-total"></div>
+            <div class="result-tip result-area" id="result-tip"></div>
+            <div class="result-total-tip result-area" id="result-total-tip"></div>
+            <div class="tip-per-person result-area" id="tip-per-person"></div>
+            <div class="total-per-person result-area" id="total-per-person"></div>
+        </div>
+    </div>
+
+    <script>
+        const currencySelect = document.getElementById('currency');
+        const amountInput = document.getElementById('amount');
+        const customTipInput = document.getElementById('customTipInput');
+        const customTipValue = document.getElementById('customTipValue');
+        const peopleInput = document.getElementById('people');
+        const resultDiv = document.getElementById('result');
+        const resultTotal = document.getElementById('result-total');
+        const resultTip = document.getElementById('result-tip');
+        const resultTotalTip = document.getElementById('result-total-tip');
+        const tipPerPerson = document.getElementById('tip-per-person');
+        const totalPerPerson = document.getElementById('total-per-person');
+        const tipButtons = document.querySelectorAll('.tip-btn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let currentTipPercent = 15;
+
+        tipButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tipButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const tipValue = this.getAttribute('data-tip');
+                if (tipValue === 'custom') {
+                    customTipInput.classList.add('show');
+                } else {
+                    customTipInput.classList.remove('show');
+                    currentTipPercent = parseInt(tipValue);
+                }
+                updateDisplay();
+            });
+        });
+
+        currencySelect.addEventListener('change', updateDisplay);
+        amountInput.addEventListener('input', updateDisplay);
+        customTipValue.addEventListener('input', updateDisplay);
+        peopleInput.addEventListener('input', updateDisplay);
+
+        resetBtn.addEventListener('click', function() {
+            // Reset all input values
+            currencySelect.value = 'USD';
+            amountInput.value = '';
+            customTipValue.value = '';
+            peopleInput.value = '1';
+            
+            // Reset tip buttons
+            tipButtons.forEach(b => b.classList.remove('active'));
+            tipButtons[1].classList.add('active');
+            currentTipPercent = 15;
+            
+            // Hide custom tip input
+            customTipInput.classList.remove('show');
+            
+            // Clear results
+            resultDiv.classList.remove('show');
+            
+            // Clear all validation messages and styles
+            amountInput.classList.remove('error', 'valid');
+            customTipValue.classList.remove('error', 'valid');
+            peopleInput.classList.remove('error', 'valid');
+            
+            document.getElementById('amountError').classList.remove('error', 'success');
+            document.getElementById('amountError').textContent = '';
+            document.getElementById('customTipError').classList.remove('error', 'success');
+            document.getElementById('customTipError').textContent = '';
+            document.getElementById('peopleError').classList.remove('error', 'success');
+            document.getElementById('peopleError').textContent = '';
+        });
+
+        function updateDisplay() {
+            const currency = currencySelect.value;
+            const amount = parseFloat(amountInput.value) || 0;
+            const numPeople = parseFloat(peopleInput.value) || 1;
+            let tipPercent = currentTipPercent;
+
+            // Check if custom tip is selected and get custom value
+            const activeBtn = document.querySelector('.tip-btn.active');
+            if (activeBtn && activeBtn.getAttribute('data-tip') === 'custom') {
+                tipPercent = parseFloat(customTipValue.value) || 0;
+            }
+
+            if (amount > 0) {
+                const tipAmount = (amount / 100) * tipPercent;
+                const totalWithTip = amount + tipAmount;
+                const perPersonAmount = tipAmount / numPeople;
+                const totalTip = totalWithTip / numPeople; 
+                resultTotal.textContent = `Bill: ${currency} ${amount.toFixed(2)}`;
+                resultTip.textContent = `Tip (${tipPercent}%): ${currency} ${tipAmount.toFixed(2)}`;
+                resultTotalTip.textContent = `Total: ${currency} ${totalWithTip.toFixed(2)}` 
+                tipPerPerson.textContent = `Tip Per Person: ${currency} ${perPersonAmount.toFixed(2)}`;
+                totalPerPerson.textContent = `Total Per Person: ${currency} ${totalTip.toFixed(2)}`
+                resultDiv.classList.add('show');
+            } else {
+                resultDiv.classList.remove('show');
+            }
+        }
+
+        function validateAmount() {
+            const amountError = document.getElementById('amountError');
+            const amount = parseFloat(amountInput.value);
+
+            amountInput.classList.remove('error', 'valid');
+            amountError.classList.remove('error', 'success');
+            amountError.textContent = '';
+
+            if (amountInput.value === '') {
+                amountInput.classList.add('error');
+                amountError.classList.add('error');
+                amountError.textContent = '⚠ Amount is required';
+                return false;
+            }
+
+            if (amount <= 0) {
+                amountInput.classList.add('error');
+                amountError.classList.add('error');
+                amountError.textContent = '⚠ Amount must be greater than 0';
+                return false;
+            }
+
+            amountInput.classList.add('valid');
+            amountError.classList.add('success');
+            amountError.textContent = '✓ Valid amount';
+            return true;
+        }
+
+        function validatePeople() {
+            const peopleError = document.getElementById('peopleError');
+            const people = parseFloat(peopleInput.value);
+
+            peopleInput.classList.remove('error', 'valid');
+            peopleError.classList.remove('error', 'success');
+            peopleError.textContent = '';
+
+            if (peopleInput.value === '') {
+                peopleInput.classList.add('error');
+                peopleError.classList.add('error');
+                peopleError.textContent = '⚠ Number of people is required';
+                return false;
+            }
+
+            if (people < 1 || !Number.isInteger(people)) {
+                peopleInput.classList.add('error');
+                peopleError.classList.add('error');
+                peopleError.textContent = '⚠ Must be at least 1 person';
+                return false;
+            }
+
+            if (people > 150) {
+                peopleInput.classList.add('error');
+                peopleError.classList.add('error');
+                peopleError.textContent = '⚠ Cannot exceed 150 people';
+                return false;
+            }
+
+            peopleInput.classList.add('valid');
+            peopleError.classList.add('success');
+            peopleError.textContent = '✓ Valid';
+            return true;
+        }
+
+        function validateCustomTip() {
+            const customTipError = document.getElementById('customTipError');
+            const customTip = parseFloat(customTipValue.value);
+
+            customTipValue.classList.remove('error', 'valid');
+            customTipError.classList.remove('error', 'success');
+            customTipError.textContent = '';
+
+            const activeBtn = document.querySelector('.tip-btn.active');
+            if (activeBtn && activeBtn.getAttribute('data-tip') !== 'custom') {
+                return true;
+            }
+
+            if (customTipValue.value === '') {
+                customTipValue.classList.add('error');
+                customTipError.classList.add('error');
+                customTipError.textContent = '⚠ Custom tip is required';
+                return false;
+            }
+
+            if (customTip < 0) {
+                customTipValue.classList.add('error');
+                customTipError.classList.add('error');
+                customTipError.textContent = '⚠ Tip cannot be negative';
+                return false;
+            }
+
+            if (customTip > 100) {
+                customTipValue.classList.add('error');
+                customTipError.classList.add('error');
+                customTipError.textContent = '⚠ Tip cannot exceed 100%';
+                return false;
+            }
+
+            customTipValue.classList.add('valid');
+            customTipError.classList.add('success');
+            customTipError.textContent = '✓ Valid';
+            return true;
+        }
+
+        amountInput.addEventListener('blur', validateAmount);
+        amountInput.addEventListener('input', validateAmount);
+        peopleInput.addEventListener('blur', validatePeople);
+        peopleInput.addEventListener('input', validatePeople);
+        customTipValue.addEventListener('blur', validateCustomTip);
+        customTipValue.addEventListener('input', validateCustomTip);
+
+    </script>
+</body>
+</html>
