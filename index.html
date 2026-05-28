@@ -84,11 +84,17 @@
             background: #f8f9fa;
             border-radius: 8px;
             text-align: center;
-            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+            transform: translateY(-10px);
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out, transform 0.5s ease-in-out;
         }
 
         .result.show {
-            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
 
@@ -96,6 +102,32 @@
             font-size: 22px;
             font-weight: 700;
             color: #667eea;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .result.show .result-area {
+            opacity: 1;
+        }
+
+        .result.show .result-total {
+            transition-delay: 0.1s;
+        }
+
+        .result.show .result-tip {
+            transition-delay: 0.2s;
+        }
+
+        .result.show .result-total-tip {
+            transition-delay: 0.3s;
+        }
+
+        .result.show .tip-per-person {
+            transition-delay: 0.4s;
+        }
+
+        .result.show .total-per-person {
+            transition-delay: 0.5s;
         }
 
         .tip-buttons {
@@ -370,20 +402,20 @@
             if (amountInput.value === '') {
                 amountInput.classList.add('error');
                 amountError.classList.add('error');
-                amountError.textContent = '⚠ Amount is required';
+                amountError.textContent = 'Amount is required';
                 return false;
             }
 
             if (amount <= 0) {
                 amountInput.classList.add('error');
                 amountError.classList.add('error');
-                amountError.textContent = '⚠ Amount must be greater than 0';
+                amountError.textContent = 'Amount must be greater than 0';
                 return false;
             }
 
             amountInput.classList.add('valid');
             amountError.classList.add('success');
-            amountError.textContent = '✓ Valid amount';
+            amountError.textContent = 'Valid amount';
             return true;
         }
 
@@ -398,27 +430,27 @@
             if (peopleInput.value === '') {
                 peopleInput.classList.add('error');
                 peopleError.classList.add('error');
-                peopleError.textContent = '⚠ Number of people is required';
+                peopleError.textContent = 'Number of people is required';
                 return false;
             }
 
             if (people < 1 || !Number.isInteger(people)) {
                 peopleInput.classList.add('error');
                 peopleError.classList.add('error');
-                peopleError.textContent = '⚠ Must be at least 1 person';
+                peopleError.textContent = 'Must be at least 1 person';
                 return false;
             }
 
             if (people > 150) {
                 peopleInput.classList.add('error');
                 peopleError.classList.add('error');
-                peopleError.textContent = '⚠ Cannot exceed 150 people';
+                peopleError.textContent = 'Cannot exceed 150 people';
                 return false;
             }
 
             peopleInput.classList.add('valid');
             peopleError.classList.add('success');
-            peopleError.textContent = '✓ Valid';
+            peopleError.textContent = 'Valid';
             return true;
         }
 
@@ -438,27 +470,27 @@
             if (customTipValue.value === '') {
                 customTipValue.classList.add('error');
                 customTipError.classList.add('error');
-                customTipError.textContent = '⚠ Custom tip is required';
+                customTipError.textContent = 'Custom tip is required';
                 return false;
             }
 
             if (customTip < 0) {
                 customTipValue.classList.add('error');
                 customTipError.classList.add('error');
-                customTipError.textContent = '⚠ Tip cannot be negative';
+                customTipError.textContent = 'Tip cannot be negative';
                 return false;
             }
 
             if (customTip > 100) {
                 customTipValue.classList.add('error');
                 customTipError.classList.add('error');
-                customTipError.textContent = '⚠ Tip cannot exceed 100%';
+                customTipError.textContent = 'Tip cannot exceed 100%';
                 return false;
             }
 
             customTipValue.classList.add('valid');
             customTipError.classList.add('success');
-            customTipError.textContent = '✓ Valid';
+            customTipError.textContent = 'Valid';
             return true;
         }
 
