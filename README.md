@@ -1,6 +1,6 @@
-# Bill Splitter Calculator
+# Tip Calculator
 
-A fast, lightweight bill-splitting calculator with support for multiple currencies, custom tips, and smooth animations. No dependencies, no build step—just open and calculate.
+A fast, lightweight tip calculator with support for multiple currencies, custom tips, and smooth animations. No dependencies, no build step—just open and calculate.
 
 ## Quick Start
 
@@ -39,7 +39,7 @@ http-server
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: bill splitter calculator"
+   git commit -m "Initial commit: tip calculator"
    git branch -M main
    git remote add origin https://jaan100.github.io/Tip-Calculator.git
    git push -u origin main
@@ -51,9 +51,7 @@ http-server
    - Save
 
 3. **Access your app:**
-   ```
-  https://jaan100.github.io/Tip-Calculator/ 
-  ```
+   ``` https://jaan100.github.io/Tip-Calculator/ ```
 
 ## Features
 
@@ -113,9 +111,7 @@ When splitting results in fractional cents (e.g., $33.333...), amounts are **rou
 ## Live Demo
 
 **Deployed on GitHub Pages:**
-```
-https://jaan100.github.io/Tip-Calculator/
-```
+```https://jaan100.github.io/Tip-Calculator/```
 (Replace `YOUR_USERNAME` with your GitHub username after deploying)
 
 ## License

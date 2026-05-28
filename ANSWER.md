@@ -25,7 +25,7 @@ Then visit `http://localhost:8000`
 ## 2. Stack & Design Choices
 
 **Frontend Stack: Vanilla HTML/CSS/JavaScript**
-- Chosen because: Bill splitting is a simple, self-contained calculation. No need for React, Vue, or frameworks. Vanilla JS keeps the app lightweight (single file), fast-loading, and requires zero build tools or dependencies. Users can inspect and understand the code directly.
+- Chosen because: The tip calculator is a simple, self-contained calculation. No need for React, Vue, or frameworks. Vanilla JS keeps the app lightweight (single file), fast-loading, and requires zero build tools or dependencies. Users can inspect and understand the code directly.
 
 **Visual/Interaction Decision #1: Fixed-Width Container (Max-width: 400px)**
 - *Why:* On the desktop, a narrow container (400px max) keeps focus on the calculator. Wider forms feel overwhelming and increase cognitive load—the user's eye wanders. A constrained width mirrors mobile-first design and prevents the interface from sprawling. The container is centered and visually prominent regardless of screen size.
