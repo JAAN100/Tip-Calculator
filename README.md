@@ -14,15 +14,7 @@ open index.html
 start index.html
 ```
 
-**Option 2: Local Server (Python)**
-```bash
-# Python 3
-python -m http.server 8000
-
-# Then visit: http://localhost:8000
-```
-
-**Option 3: Local Server (Node.js)**
+**Option 2: Local Server (Node.js)**
 ```bash
 # Install http-server (one-time)
 npm install -g http-server
@@ -112,7 +104,7 @@ When splitting results in fractional cents (e.g., $33.333...), amounts are **rou
 
 **Deployed on GitHub Pages:**
 ```https://jaan100.github.io/Tip-Calculator/```
-(Replace `YOUR_USERNAME` with your GitHub username after deploying)
+(Replace `JAAN100` with your GitHub username after deploying)
 
 ## License
 
