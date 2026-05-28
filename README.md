@@ -41,7 +41,7 @@ http-server
    git add .
    git commit -m "Initial commit: bill splitter calculator"
    git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/bill-splitter.git
+   git remote add origin https://jaan100.github.io/Tip-Calculator.git
    git push -u origin main
    ```
 
@@ -52,8 +52,8 @@ http-server
 
 3. **Access your app:**
    ```
-   https://YOUR_USERNAME.github.io/bill-splitter/
-   ```
+  https://jaan100.github.io/Tip-Calculator/ 
+  ```
 
 ## Features
 
@@ -114,7 +114,7 @@ When splitting results in fractional cents (e.g., $33.333...), amounts are **rou
 
 **Deployed on GitHub Pages:**
 ```
-https://YOUR_USERNAME.github.io/bill-splitter/
+https://jaan100.github.io/Tip-Calculator/
 ```
 (Replace `YOUR_USERNAME` with your GitHub username after deploying)
 
